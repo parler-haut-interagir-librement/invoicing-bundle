@@ -6,6 +6,20 @@ All notable changes to `phil/invoicing-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-18
+
+### Added
+
+- `Beneficiary`: who a line is sold for when not the seller alone — a consignor, an agent — and the rule agreed with
+  them for that line, given to `InvoiceLine::of()` and kept in the stored invoice. A line without one is stored as
+  before.
+
+### Changed
+
+- The tests require `phil/ddd` 0.1 and `phil/ddd-bundle` 0.5: the domain errors they use come from `Phil\Ddd\…`
+  instead of `Phil\DddBundle\Domain\…`.
+- Requires `phil/commerce-bundle` 0.6, the minor version released with it, and no earlier one.
+
 ## 0.1.1-alpha - 2026-12-16
 
 ### Changed

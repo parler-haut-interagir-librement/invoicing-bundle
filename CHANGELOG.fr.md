@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=872c0022a45f6c0b81f5a178f6718fc0370c67be3e1618ee13814bda6cfd4822 -->
+<!-- phil-dev source-sha256=9f11086df130c76db039fe42e06e97a17aab0340a5d39e6f936c63a7695eecdc -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/invoicing-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-18
+
+### Ajouté
+
+- `Beneficiary` : pour qui une ligne est vendue quand ce n'est pas le vendeur seul — un consignataire, un agent — et la
+  règle convenue avec lui pour cette ligne, donné à `InvoiceLine::of()` et gardé dans la facture enregistrée. Une ligne
+  sans bénéficiaire est enregistrée comme avant.
+
+### Modifié
+
+- Les tests exigent `phil/ddd` 0.1 et `phil/ddd-bundle` 0.5 : les erreurs du domaine qu'ils emploient viennent de
+  `Phil\Ddd\…` au lieu de `Phil\DddBundle\Domain\…`.
+- Exige `phil/commerce-bundle` 0.6, la version mineure qui sort avec lui, et aucune plus ancienne.
 
 ## 0.1.1-alpha - 2026-12-16
 
