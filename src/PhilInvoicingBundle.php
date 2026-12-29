@@ -23,6 +23,8 @@ use Phil\InvoicingBundle\Infrastructure\Doctrine\InvoicingSchemaListener;
 use Phil\InvoicingBundle\Infrastructure\Memory\ImmediateTransactions;
 use Phil\InvoicingBundle\Infrastructure\Memory\InMemoryInvoiceRepository;
 use Phil\InvoicingBundle\Infrastructure\Memory\SequentialInvoiceNumbers;
+use Phil\InvoicingBundle\Infrastructure\Privacy\InvoicingPrivacy;
+use Phil\PrivacyBundle\Application\Contract\PersonalDataEraser;
 use Symfony\Component\Clock\Clock;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -142,7 +144,7 @@ final class PhilInvoicingBundle extends AbstractBundle
             $services->alias(InvoiceRepository::class, DbalInvoiceRepository::class)->public();
             $services->set(InvoicingSchemaListener::class)->args([$connection])->tag('doctrine.event_listener', ['event' => 'postGenerateSchema', 'connection' => $config['connection']]);
             $services->set(InvoiceDocumentTypes::class)->args([$config['number_prefix'], $config['number_digits']])->tag(PhilCommerceBundle::DOCUMENT_TYPES_TAG);
-            $services->set(RegisterInvoiceNumbers::class)->args([new Reference(DocumentRegister::class)]);
+            $services->set(RegisterInvoiceNumbers::class)->args([new Reference(DocumentRegister::class), new Reference(InvoiceRepository::class)]);
             $services->alias(InvoiceNumbers::class, RegisterInvoiceNumbers::class);
             $services->set(DbalTransactions::class)->args([$connection]);
             $services->alias(InvoiceTransactions::class, DbalTransactions::class);
@@ -164,6 +166,14 @@ final class PhilInvoicingBundle extends AbstractBundle
             new Reference('phil_invoicing.reminders'),
             null === $config['sender'] ? null : new Reference(InvoiceSender::class),
         ])->public();
+
+        if (interface_exists(PersonalDataEraser::class)) {
+            $services->set(InvoicingPrivacy::class)
+                ->args([new Reference(InvoiceRepository::class), new Reference(InvoiceDesk::class)])
+                ->tag('phil_privacy.exporter')
+                ->tag('phil_privacy.eraser');
+        }
+
         $services->set(RemindCommand::class)->args([new Reference(InvoiceDesk::class)])->tag('console.command', ['command' => 'phil:invoicing:remind', 'description' => 'Sends each overdue invoice the reminder it is due']);
     }
 }

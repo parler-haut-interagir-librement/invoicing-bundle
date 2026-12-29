@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=35f64a37c0311f91120ecdbdd3593388b916d998c5e3e4e1639e0583621e0ad3 -->
+<!-- phil-dev source-sha256=d907c8eb5d7fee156f2c8dac0f6eac99bfb4f9dfb0de72cfb8b0785134355f04 -->
 # Installation
 
 ```sh
@@ -13,7 +13,7 @@ Phil\InvoicingBundle\PhilInvoicingBundle::class => ['all' => true],
 ```
 
 Le paquet demande PHP 8.5 ou une version plus récente avec `ext-filter`, `ext-json` et `ext-mbstring`, Symfony 8.2 ou
-plus récent, Doctrine DBAL 4.6 et phil/commerce-bundle.
+plus récent, Doctrine DBAL 4.6 et phil/commerce-bundle 0.8.
 
 ## La table
 
@@ -26,7 +26,8 @@ bin/console doctrine:migrations:diff
 bin/console doctrine:migrations:migrate
 ```
 
-Sans l'ORM, `InvoicingTables::configure()` l'ajoute à un schéma à vous.
+Sans l'ORM, `InvoicingTables::configure()` l'ajoute à un schéma à vous. Donnez-lui la plateforme de la connexion : sur
+MySQL et MariaDB, c'est elle qui fait comparer les numéros et les références octet par octet.
 
 ## Les relances
 
